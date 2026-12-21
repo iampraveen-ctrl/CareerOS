@@ -27,7 +27,11 @@ def test_password_verification_rejects_invalid_hash():
 
 
 def test_access_token_can_be_created_and_decoded(monkeypatch):
-    monkeypatch.setattr(security, "JWT_SECRET_KEY", "test-secret-key")
+    monkeypatch.setattr(
+        security,
+        "JWT_SECRET_KEY",
+        "career-os-test-secret-key-with-at-least-32-bytes"
+    )
 
     token = security.create_access_token(
         data={"sub": "123"}
@@ -41,7 +45,11 @@ def test_access_token_can_be_created_and_decoded(monkeypatch):
 
 
 def test_expired_access_token_is_rejected(monkeypatch):
-    monkeypatch.setattr(security, "JWT_SECRET_KEY", "test-secret-key")
+    monkeypatch.setattr(
+        security,
+        "JWT_SECRET_KEY",
+        "career-os-test-secret-key-with-at-least-32-bytes"
+    )
 
     token = security.create_access_token(
         data={"sub": "123"},
@@ -52,6 +60,10 @@ def test_expired_access_token_is_rejected(monkeypatch):
 
 
 def test_invalid_access_token_is_rejected(monkeypatch):
-    monkeypatch.setattr(security, "JWT_SECRET_KEY", "test-secret-key")
+    monkeypatch.setattr(
+        security,
+        "JWT_SECRET_KEY",
+        "career-os-test-secret-key-with-at-least-32-bytes"
+    )
 
     assert security.decode_access_token("not-a-valid-token") is None
