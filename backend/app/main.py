@@ -1,8 +1,7 @@
-
 from fastapi import FastAPI, HTTPException, status
 from sqlalchemy import text
 
-from app.database import engine, Base
+from app.database import engine
 from app.models.user import User
 from app.models.job_application import JobApplication
 
@@ -20,9 +19,6 @@ app = FastAPI(
 app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(job_applications_router)
-
-
-Base.metadata.create_all(bind=engine)
 
 
 @app.get("/")
